@@ -31,40 +31,40 @@ sys	0m0.099s
 real	0m0.319s
 user	0m0.153s
 sys	0m0.212s
+kushal@fedora:~/src/mycoq/hellocoq$ cd /home/kushal/src/mycoq/hellocoq; time bash verify.sh; time bash export.sh > docs/llm/vendor/output.txt
+Pulling docker.io/rocq/rocq-prover:latest with podman ...
+Trying to pull docker.io/rocq/rocq-prover:latest...
+Getting image source signatures
+Copying blob 13c58c7e0b0a skipped: already exists  
+Copying blob ba5aa42bfd00 skipped: already exists  
+Copying blob 1db53d1ebd88 skipped: already exists  
+Copying blob ff7d27d131d2 skipped: already exists  
+Copying blob 4f4fb700ef54 skipped: already exists  
+Copying blob 1e1643980249 skipped: already exists  
+Copying blob dd051e1b8c92 skipped: already exists  
+Copying config 76fef37208 done   | 
+Writing manifest to image destination
+76fef37208af6218385e6a6fabd86fbcdb5b1376f6d3207b2e0923faecbc4138
+=========================================
+ Rocq proof verification
+ compiler : The Rocq Prover, version 9.3.1
+ sources  : 3 file(s) under /workspace
+=========================================
+  -> hello.v
+  -> logical.v
+  -> verified_foundations.v
+File "./verified_foundations.v", line 305, characters 4-17:
+Error: Found no subterm matching "2 * sum_to n'" in the current goal.
+
+
+real	0m1.085s
+user	0m0.099s
+sys	0m0.087s
+
+real	0m0.326s
+user	0m0.146s
+sys	0m0.217s
 kushal@fedora:~/src/mycoq/hellocoq$ 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

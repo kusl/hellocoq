@@ -7,7 +7,7 @@
 
 DUMP METADATA
 ═════════════════════════════════════════════════════════════════════════════════
-  Generated at   : 2026-12-24T20:11:01-05:00
+  Generated at   : 2026-12-24T20:15:49-05:00
   Generator      : export.sh
   Host           : fedora
   User           : kushal
@@ -17,10 +17,10 @@ REPOSITORY METADATA
 ═════════════════════════════════════════════════════════════════════════════════
   Repository root: /home/kushal/src/mycoq/hellocoq
   Branch         : main
-  Commit (full)  : 2b426924c33e397e8c5909bd66709ebb424d9bfb
-  Commit (short) : 2b42692
-  Commit date    : 2026-12-24 20:10:36 -0500
-  Commit message : run export
+  Commit (full)  : 2b2519b3b2e3889718e1e1e5335bb436da1a24a8
+  Commit (short) : 2b2519b
+  Commit date    : 2026-12-24 20:15:42 -0500
+  Commit message : add prompt
   Remote origin  : git@github.com:kusl/hellocoq.git
   Files included : 9
   Excluded path  : docs/llm/
@@ -1140,15 +1140,15 @@ podman run --rm \
   File name:             verified_foundations.v
   Relative path:         verified_foundations.v
   Absolute path:         /home/kushal/src/mycoq/hellocoq/verified_foundations.v
-  Size:                  25.5 KiB (26158 bytes)
-  Last modified:         2026-12-24 20:06:36.296863075 -0500
+  Size:                  25.5 KiB (26165 bytes)
+  Last modified:         2026-12-24 20:15:26.883496487 -0500
   Permissions:           -rw-r--r--
   Owner:                 kushal:kushal
   Inode:                 123274674
   Hard links:            1
   MIME type:             text/plain
-  SHA-256:               9f752d9d29b94301d3d4db8bd70047c5e86fc76ef42e661d3f12d25992fa99ca
-  Last git commit:       03cf513 2026-12-24 20:08:24 -0500 add prompt
+  SHA-256:               2eb6264924c35319e6171774b1d9daf81caa82d6f56b0e6434491eda7f3ff309
+  Last git commit:       2b2519b 2026-12-24 20:15:42 -0500 add prompt
 
 --- CONTENT ---
 (* ============================================================================
@@ -1410,9 +1410,9 @@ Proof.
     reflexivity.
 
   - (* Inductive step: S n' * (m + p) = S n' * m + S n' * p *)
-    simpl.                     (* (m + p) + n' * (m + p) = (m + n' * m) + (p + n' * p) *)
-    rewrite -> IH.             (* (m + p) + (n' * m + n' * p) = ... *)
-    rewrite -> add_swap_middle.(* (m + n' * m) + (p + n' * p) = ... *)
+    simpl.                      (* (m + p) + n' * (m + p) = (m + n' * m) + (p + n' * p) *)
+    rewrite -> IH.              (* (m + p) + (n' * m + n' * p) = ... *)
+    rewrite -> add_swap_middle. (* (m + n' * m) + (p + n' * p) = ... *)
     reflexivity.
 Qed.
 
@@ -1462,10 +1462,10 @@ Proof.
     rewrite -> mul_two.
 
     (* Step 5: Reshape the right-hand side to match the left-hand side. *)
-    rewrite -> (add_one_right (S n')).        (* RHS: S n' * S (S n') *)
-    rewrite -> (mul_succ_right (S n') (S n')).(* RHS: S n' + S n' * S n' *)
-    rewrite -> (add_one_right n').            (* LHS: (S n' + S n') + n' * S n' *)
-    rewrite -> (mul_succ_left n' (S n')).     (* RHS: S n' + (S n' + n' * S n') *)
+    rewrite -> (add_one_right (S n')).         (* RHS: S n' * S (S n') *)
+    rewrite -> (mul_succ_right (S n') (S n')). (* RHS: S n' + S n' * S n' *)
+    rewrite -> (add_one_right n').             (* LHS: (S n' + S n') + n' * S n' *)
+    rewrite -> (mul_succ_left n' (S n')).      (* RHS: S n' + (S n' + n' * S n') *)
 
     (* Step 6: The two sides now differ ONLY by parentheses! *)
     rewrite -> (add_assoc (S n') (S n') (n' * S n')).
@@ -2085,9 +2085,9 @@ fi
 # DUMP SUMMARY
 ################################################################################
   Files dumped   : 9
-  Total size     : 51.2 KiB (52518 bytes)
+  Total size     : 51.2 KiB (52525 bytes)
   Output file    : /home/kushal/src/mycoq/hellocoq/docs/llm/dump.txt
-  Completed at   : 2026-12-24T20:11:01-05:00
+  Completed at   : 2026-12-24T20:15:50-05:00
 ################################################################################
 # END OF DUMP
 ################################################################################
