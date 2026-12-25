@@ -1,9 +1,7 @@
 # Rocq "Hello World" Proof Verification
 
-A minimal, automated project that machine-checks a formal proof with the
+A minimal, automated project that machine-checks formal proofs with the
 [Rocq Prover](https://rocq-prover.org/) (formerly Coq) on every push.
-
-The proposition proved is commutativity of conjunction: $A \land B \implies B \land A$.
 
 ---
 
@@ -11,7 +9,8 @@ The proposition proved is commutativity of conjunction: $A \land B \implies B \l
 
 | File | Purpose |
 | --- | --- |
-| `hello.v` | The Rocq source: the proposition and its proof. |
+| `hello.v` | Minimal proof: commutativity of conjunction ($A \land B \implies B \land A$). |
+| `verified_foundations.v` | Self-contained, heavily commented tour: Peano arithmetic & Gauss's sum formula, polymorphic lists with `fast_rev = slow_rev`, and boolean-vs-inductive evenness. |
 | `verify.sh` | The whole build. Runs the checks inside the official Rocq container, or natively with `--native`. |
 | `.github/workflows/ci.yml` | Checkout, then `bash verify.sh`. That's it. |
 | `export.sh` | Unrelated helper: dumps the repo to `docs/llm/dump.txt` for LLM context. |
@@ -80,7 +79,7 @@ on `PATH` — no manual `PATH` surgery is needed.
 
 ---
 
-## Scaling past one file
+## Scaling past standalone files
 
 `verify.sh` compiles every `.v` file it finds, in alphabetical order. Once
 files start depending on each other, add a `_CoqProject` and switch the loop to
