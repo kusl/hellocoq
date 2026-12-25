@@ -257,9 +257,9 @@ Proof.
     reflexivity.
 
   - (* Inductive step: S n' * (m + p) = S n' * m + S n' * p *)
-    simpl.                     (* (m + p) + n' * (m + p) = (m + n' * m) + (p + n' * p) *)
-    rewrite -> IH.             (* (m + p) + (n' * m + n' * p) = ... *)
-    rewrite -> add_swap_middle.(* (m + n' * m) + (p + n' * p) = ... *)
+    simpl.                      (* (m + p) + n' * (m + p) = (m + n' * m) + (p + n' * p) *)
+    rewrite -> IH.              (* (m + p) + (n' * m + n' * p) = ... *)
+    rewrite -> add_swap_middle. (* (m + n' * m) + (p + n' * p) = ... *)
     reflexivity.
 Qed.
 
@@ -309,10 +309,10 @@ Proof.
     rewrite -> mul_two.
 
     (* Step 5: Reshape the right-hand side to match the left-hand side. *)
-    rewrite -> (add_one_right (S n')).        (* RHS: S n' * S (S n') *)
-    rewrite -> (mul_succ_right (S n') (S n')).(* RHS: S n' + S n' * S n' *)
-    rewrite -> (add_one_right n').            (* LHS: (S n' + S n') + n' * S n' *)
-    rewrite -> (mul_succ_left n' (S n')).     (* RHS: S n' + (S n' + n' * S n') *)
+    rewrite -> (add_one_right (S n')).         (* RHS: S n' * S (S n') *)
+    rewrite -> (mul_succ_right (S n') (S n')). (* RHS: S n' + S n' * S n' *)
+    rewrite -> (add_one_right n').             (* LHS: (S n' + S n') + n' * S n' *)
+    rewrite -> (mul_succ_left n' (S n')).      (* RHS: S n' + (S n' + n' * S n') *)
 
     (* Step 6: The two sides now differ ONLY by parentheses! *)
     rewrite -> (add_assoc (S n') (S n') (n' * S n')).
